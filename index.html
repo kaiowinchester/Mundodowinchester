@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mundo do Winchester — Aprender Brincando</title>
+  <meta name="description" content="Mundo do Winchester: Almanaque, HQ, Estampas e App educativo. Tudo em breve. Acompanhe o Kaio Winchester!" />
+
+  <!-- Favicon (opcional): coloque favicon.ico na mesma pasta -->
+  <link rel="icon" href="favicon.ico">
+
+  <style>
+    :root{
+      --card:rgba(255,255,255,.10);
+      --stroke:rgba(255,255,255,.18);
+      --txt:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.74);
+      --a:#36c3ff;
+      --b:#7cff6b;
+      --c:#ffcc4a;
+      --d:#ff5fb7;
+      --r:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--txt);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(54,195,255,.35), transparent 60%),
+        radial-gradient(1000px 600px at 80% 20%, rgba(255,95,183,.25), transparent 60%),
+        radial-gradient(900px 600px at 60% 90%, rgba(124,255,107,.20), transparent 60%),
+        linear-gradient(180deg, #051433, #071f46 55%, #071a3b);
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .wrap{max-width:1120px;margin:0 auto;padding:22px}
+    header{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(6,26,58,.90), rgba(6,26,58,.45));
+      border-bottom:1px solid var(--stroke);
+    }
+    header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:240px}
+    .brand img{
+      height:46px;width:auto;object-fit:contain;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.06);
+      box-shadow:0 10px 30px rgba(0,0,0,.28);
+      padding:6px;
+    }
+    .brand b{font-size:16px;letter-spacing:.2px}
+    .brand span{display:block;font-size:12px;color:var(--muted)}
+    nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    nav a{
+      text-decoration:none;
+      padding:10px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      font-size:13px;
+    }
+    nav a:hover{background:rgba(255,255,255,.10)}
+    .grid{display:grid;gap:16px}
+    .card{
+      border:1px solid var(--stroke);
+      background:var(--card);
+      border-radius:var(--r);
+      padding:18px;
+      box-shadow:0 18px 60px rgba(0,0,0,.22);
+    }
+    .hero{padding:26px 0 10px}
+    @media(min-width:920px){.heroGrid{grid-template-columns:1.25fr .75fr}}
+    .hero h1{margin:0 0 10px;font-size:34px;line-height:1.06}
+    .hero p{margin:0 0 14px;color:var(--muted);font-size:16px;line-height:1.5}
+    .ctaRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:12px 14px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.08);
+      text-decoration:none;font-weight:800;
+      cursor:pointer;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg, rgba(54,195,255,.95), rgba(255,95,183,.85));
+      border-color:rgba(255,255,255,.22);
+      color:#051433;
+    }
+    .btn:hover{filter:brightness(1.06)}
+    .badgeRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .badge{
+      padding:8px 12px;border-radius:999px;font-size:13px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      color:var(--muted);
+    }
+    .heroArt{
+      border-radius:18px;
+      border:1px dashed rgba(255,255,255,.28);
+      background:
+        radial-gradient(160px 120px at 20% 25%, rgba(255,204,74,.25), transparent 70%),
+        radial-gradient(180px 140px at 80% 25%, rgba(124,255,107,.18), transparent 70%),
+        radial-gradient(220px 170px at 55% 70%, rgba(54,195,255,.20), transparent 70%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      padding:16px;color:var(--muted);
+      display:flex;align-items:center;justify-content:center;text-align:center;
+      min-height:240px;
+    }
+    h2{margin:0 0 12px;font-size:22px}
+    section{padding:16px 0}
+    .cards4{grid-template-columns:1fr}
+    @media(min-width:900px){.cards4{grid-template-columns:repeat(4,1fr)}}
+    .cards2{grid-template-columns:1fr}
+    @media(min-width:900px){.cards2{grid-template-columns:1fr 1fr}}
+    .small{font-size:13px;color:var(--muted);line-height:1.45}
+    .tagRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .tag{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      font-size:12px;color:var(--muted);
+    }
+    .status{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;
+      font-size:12px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.07);
+      color:var(--muted);
+      width:max-content;
+    }
+    .dot{width:8px;height:8px;border-radius:999px;background:rgba(255,204,74,.9)}
+    .links a{display:block;margin-top:6px;color:var(--txt);opacity:.92}
+    .links a:hover{opacity:1;text-decoration:underline}
+    footer{padding:26px 0;color:var(--muted);border-top:1px solid var(--stroke);margin-top:18px}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="logo.png" alt="Logo Mundo do Winchester" />
+      <div>
+        <b>Mundo do Winchester</b>
+        <span>Aprender brincando • por Kaio Winchester</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#almanaque">Almanaque</a>
+      <a href="#hq">HQ</a>
+      <a href="#app">App</a>
+      <a href="#estampas">Estampas</a>
+      <a href="#musicas">Músicas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <div class="grid heroGrid">
+      <div class="card">
+        <h1>O universo onde aprender vira diversão 🌈📚</h1>
+        <p>
+          Bem-vindo ao <b>Mundo do Winchester</b>! Aqui tem <b>Almanaque</b>, <b>HQ</b>, <b>Estampas</b> e um <b>App</b> educativo.
+          Tudo está sendo preparado — e você já pode acompanhar pelos links oficiais.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="https://wa.me/5519981300484" target="_blank" rel="noreferrer">Chamar no WhatsApp</a>
+          <a class="btn" href="https://instagram.com/kaio.winchester2" target="_blank" rel="noreferrer">Instagram</a>
+          <a class="btn" href="#musicas">Spotify / YouTube</a>
+        </div>
+
+        <div class="badgeRow">
+          <span class="badge">📖 Almanaque (em breve)</span>
+          <span class="badge">📚 HQ (em breve)</span>
+          <span class="badge">📱 App (em breve)</span>
+          <span class="badge">👕 Estampas (em breve)</span>
+        </div>
+      </div>
+
+      <div class="card heroArt">
+        <div>
+          <b>Banner oficial (em breve)</b><br/>
+          Aqui você pode colocar um banner do almanaque ou a estampa “Heróis”.<br/><br/>
+          Quando quiser, eu adapto e encaixo a imagem certinha no topo.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACESSOS RÁPIDOS -->
+  <section>
+    <h2>⭐ Acessos rápidos</h2>
+    <div class="grid cards4">
+      <div class="card">
+        <b>📖 Almanaque</b>
+        <p class="small">Livro educativo oficial do universo.</p>
+        <div class="tagRow">
+          <span class="status"><span class="dot"></span>Em breve</span>
+          <a class="btn" href="#almanaque">Ver</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <b>📚 HQ</b>
+        <p class="small">Histórias em quadrinhos com a turma.</p>
+        <div class="tagRow">
+          <span class="status"><span class="dot"></span>Em breve</span>
+          <a class="btn" href="#hq">Ver</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <b>📱 App</b>
+        <p class="small">Aplicativo educativo (Android).</p>
+        <div class="tagRow">
+          <span class="status"><span class="dot"></span>Em breve</span>
+          <a class="btn" href="#app">Ver</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <b>👕 Estampas</b>
+        <p class="small">Coleções de camisetas e produtos.</p>
+        <div class="tagRow">
+          <span class="status"><span class="dot"></span>Em breve</span>
+          <a class="btn" href="#estampas">Ver</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALMANAQUE -->
+  <section id="almanaque">
+    <h2>📖 Almanaque do Mundo do Winchester</h2>
+    <div class="grid cards2">
+      <div class="card">
+        <b>O que é</b>
+        <p class="small">
+          Um almanaque educativo e divertido para crianças aprenderem letras, números, cores e valores com os personagens.
+        </p>
+        <div class="tagRow">
+          <span class="tag">🔤 Alfabeto</span>
+          <span class="tag">🔢 Números</span>
+          <span class="tag">🎨 Cores</span>
+          <span class="tag">😊 Emoções</span>
+        </div>
+      </div>
+      <div class="card">
+        <b>Link</b>
+        <p class="small">Status: <b>Em breve</b>. Por enquanto, pedidos no WhatsApp.</p>
+        <div class="ctaRow">
+          <a class="btn primary" href="https://wa.me/5519981300484?text=Quero%20o%20Almanaque%20do%20Mundo%20do%20Winchester!" target="_blank" rel="noreferrer">Quero o Almanaque</a>
+          <a class="btn" href="#contato">Contato</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HQ -->
+  <section id="hq">
+    <h2>📚 HQ — Mundo do Winchester</h2>
+    <div class="grid cards2">
+      <div class="card">
+        <b>O que vem aí</b>
+        <p class="small">
+          Aventuras em quadrinhos com a turma, histórias educativas e diversão para crianças e escolas.
+        </p>
+        <div class="tagRow">
+          <span class="tag">✨ Imaginação</span>
+          <span class="tag">🤝 Amizade</span>
+          <span class="tag">🧠 Aprender</span>
+        </div>
+      </div>
+      <div class="card">
+        <b>Link</b>
+        <p class="small">Status: <b>Em breve</b>. Enquanto isso, acompanhe pelo Instagram.</p>
+        <div class="ctaRow">
+          <a class="btn primary" href="https://instagram.com/kaio.winchester2" target="_blank" rel="noreferrer">Acompanhar no Instagram</a>
+          <a class="btn" href="#contato">Contato</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="app">
+    <h2>📱 App Mundo do Winchester</h2>
+    <div class="grid cards2">
+      <div class="card">
+        <b>Recursos</b>
+        <p class="small">
+          Jogos leves, sons, atividades e personagens interativos. Feito para crianças aprenderem brincando.
+        </p>
+        <div class="tagRow">
+          <span class="tag">🎮 Jogos</span>
+          <span class="tag">🔊 Sons</span>
+          <span class="tag">🧩 Atividades</span>
+        </div>
+      </div>
+      <div class="card">
+        <b>Link Play Store</b>
+        <p class="small">Status: <b>Em breve</b>. (botão já está pronto)</p>
+        <div class="ctaRow">
+          <a class="btn" href="#" onclick="alert('Em breve na Play Store!'); return false;">Abrir na Play Store</a>
+          <a class="btn primary" href="https://wa.me/5519981300484?text=Quero%20ser%20avisado%20quando%20o%20App%20Mundo%20do%20Winchester%20sair%20na%20Play%20Store!" target="_blank" rel="noreferrer">Quero ser avisado</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTAMPAS -->
+  <section id="estampas">
+    <h2>👕 Estampas do Mundo do Winchester</h2>
+    <div class="grid cards2">
+      <div class="card">
+        <b>Coleções</b>
+        <p class="small">
+          “Aprender Brincando”, “Heróis do Saber”, “Zuri Espacial”, “Lumi Mágica” e versões minimal.
+        </p>
+        <div class="tagRow">
+          <span class="tag">👶 Infantil</span>
+          <span class="tag">🦸 Heróis</span>
+          <span class="tag">🚀 Espaço</span>
+          <span class="tag">✨ Mágico</span>
+        </div>
+      </div>
+      <div class="card">
+        <b>Comprar</b>
+        <p class="small">Status: <b>Em breve</b>. Por enquanto, pedidos no WhatsApp.</p>
+        <div class="ctaRow">
+          <a class="btn primary" href="https://wa.me/5519981300484?text=Quero%20uma%20camiseta%20do%20Mundo%20do%20Winchester!" target="_blank" rel="noreferrer">Quero uma camiseta</a>
+          <a class="btn" href="#contato">Parcerias</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÚSICAS -->
+  <section id="musicas">
+    <h2>🎵 Músicas & Vídeos (links oficiais)</h2>
+    <div class="grid cards2">
+      <div class="card links">
+        <b>Spotify</b>
+        <p class="small">Ouça e acompanhe lançamentos.</p>
+        <a href="https://open.spotify.com/artist/2bFs189WDJsy1RN8yMOYgu?si=Og6C0jN-S2eq8NXdB3hRXA" target="_blank" rel="noreferrer">Abrir Spotify do Kaio Winchester</a>
+      </div>
+      <div class="card links">
+        <b>YouTube</b>
+        <p class="small">Clipes e conteúdos do universo.</p>
+        <a href="https://youtube.com/channel/UCNBBTEFzgnWycSy4NtHBQ3w?si=94ZZR-thEaV_IqmX" target="_blank" rel="noreferrer">Abrir canal no YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <h2>📩 Contato</h2>
+    <div class="grid cards2">
+      <div class="card">
+        <b>Kaio Winchester</b>
+        <p class="small">Pedidos, parcerias e informações:</p>
+        <div class="ctaRow">
+          <a class="btn primary" href="https://wa.me/5519981300484" target="_blank" rel="noreferrer">WhatsApp (19) 98130-0484</a>
+          <a class="btn" href="https://instagram.com/kaio.winchester2" target="_blank" rel="noreferrer">Instagram @kaio.winchester2</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <b>Lista “Me avise”</b>
+        <p class="small">Quer ser avisado quando sair Almanaque, HQ, App e Loja? Clique abaixo:</p>
+        <div class="ctaRow">
+          <a class="btn primary" href="https://wa.me/5519981300484?text=Quero%20ser%20avisado%20sobre%20Almanaque%2C%20HQ%2C%20App%20e%20Estampas%20do%20Mundo%20do%20Winchester!" target="_blank" rel="noreferrer">Quero ser avisado</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Mundo do Winchester — por Kaio Winchester. • Todos os direitos reservados.
+  </footer>
+
+</main>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
